@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design spec preview | CBE Hub</title>
+<meta name="description" content="A preview of the CBE design spec: Public Sans, CBE colors, listing rows, resource and event details and form fields, all built to the spec's rules.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../theme/cbe-theme.css">
+<style>
+  @font-face { font-family: "Public Sans"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); }
+  @font-face { font-family: "Public Sans"; font-style: italic; font-weight: 100 900; font-display: swap; src: url("../fonts/public-sans-latin-wght-italic.woff2") format("woff2-variations"); }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--muted); color: var(--foreground); }
+  a { color: var(--primary); text-underline-offset: 4px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 16px; top: 12px; background: var(--background); padding: 8px 12px; z-index: 2; }
+
+  .site-header { background: var(--cbe-black); color: var(--cbe-white); }
+  .site-header .in { max-width: 1120px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 32px; min-height: 72px; flex-wrap: wrap; }
+  .site-header img { height: 40px; width: auto; display: block; }
+  .site-header nav ul { list-style: none; display: flex; gap: 24px; margin: 0; padding: 0; flex-wrap: wrap; }
+  .site-header nav a { color: var(--cbe-white); font-weight: 600; text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
+  .site-header nav a[aria-current] { box-shadow: inset 0 -3px 0 var(--cbe-joy); }
+  .site-header .acct { margin-left: auto; display: flex; gap: 12px; }
+
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 64px; }
+  .lede { font-size: var(--cbe-t-title); color: var(--muted-foreground); margin: 12px 0 0; }
+  section { margin-top: 48px; }
+  h2 { margin: 0 0 16px; }
+
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: var(--cbe-r-control); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+  .btn-primary { background: var(--primary); color: var(--primary-foreground); }
+  .btn-outline { background: var(--background); color: var(--foreground); border-color: var(--input); }
+  .btn-on-black { background: var(--cbe-white); color: var(--cbe-black); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+  .search { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-top: 24px; }
+  .search .f { flex: 1 1 280px; }
+
+  .list { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--cbe-r-surface); }
+  .list > li + li { border-top: 1px solid var(--border); }
+  .row { display: flex; gap: 16px; padding: 20px; }
+  .row h3 { margin: 0; }
+  .row .org { margin: 2px 0 0; font-size: var(--cbe-t-small); color: var(--muted-foreground); }
+  .row p.sum { margin: 6px 0 0; }
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 8px 0 0; font-size: var(--cbe-t-small); }
+  .facts div { display: flex; gap: 6px; }
+  .facts dt { color: var(--muted-foreground); }
+  .facts dd { margin: 0; }
+  .mark { flex: 0 0 8px; border-radius: 4px; }
+  .m-stem { background: var(--cbe-futures); } .m-arts { background: var(--cbe-royalty); } .m-family { background: var(--cbe-joy); }
+
+  .two { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--cbe-r-surface); padding: 20px 24px; }
+  .details { display: grid; grid-template-columns: 9rem 1fr; gap: 10px 20px; margin: 16px 0 0; }
+  .details dt { font-weight: 600; }
+  .details dd { margin: 0; }
+  .note { font-size: var(--cbe-t-small); color: var(--muted-foreground); margin: 16px 0 0; }
+
+  .field { display: flex; flex-direction: column; gap: 4px; margin-top: 16px; }
+  .field label { font-weight: 600; }
+  .field .req { font-weight: 400; color: var(--muted-foreground); }
+  .field .hint { margin: 0; font-size: var(--cbe-t-small); color: var(--muted-foreground); }
+  .field .err { margin: 0; font-size: var(--cbe-t-small); font-weight: 600; color: var(--destructive); }
+  .field input { min-height: 44px; border: 1px solid var(--input); border-radius: var(--cbe-r-control); padding: 0 12px; font: inherit; background: var(--background); color: var(--foreground); }
+  .field input[aria-invalid="true"] { border: 2px solid var(--destructive); }
+
+  .swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); gap: 12px; }
+  .swatches li { border-radius: var(--cbe-r-surface); padding: 16px; min-height: 96px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .swatches b { display: block; }
+  .swatches span { font-size: var(--cbe-t-small); }
+
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: var(--cbe-t-small); font-weight: 600; }
+  .status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+  .s-open { color: var(--cbe-success-text); } .s-wait { color: var(--cbe-warning-text); }
+
+  footer { background: var(--cbe-black); color: var(--cbe-white); }
+  footer .in { max-width: 1120px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; }
+  footer a { color: var(--cbe-white); }
+
+  @media (max-width: 600px) {
+    .row { padding: 16px; }
+    .details { grid-template-columns: 1fr; gap: 2px; }
+    .details dd { margin-bottom: 10px; }
+    .site-header .acct { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="in">
+    <a href="#"><img src="../assets/cbe-logo-on-black.svg" alt="Center for Black Excellence, home"></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#" aria-current="page">Explore</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Organizations</a></li>
+        <li><a href="#">News</a></li>
+      </ul>
+    </nav>
+    <div class="acct">
+      <a class="btn btn-on-black" href="#">Log in</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <h1>Explore programs</h1>
+  <p class="lede">Programs, tutoring, camps and services for Black students and families in Portland. Every listing shows who it’s for, when it meets and how to sign up.</p>
+
+  <form class="search" role="search" onsubmit="return false">
+    <div class="f field" style="margin-top:0">
+      <label for="q">Search programs</label>
+      <input id="q" type="search" autocomplete="off">
+    </div>
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+
+  <section aria-labelledby="results">
+    <h2 id="results">Programs for ages 1 to 5</h2>
+    <ul class="list" aria-label="Programs">
+      <li>
+        <article class="row">
+          <span class="mark m-family" aria-hidden="true"></span>
+          <div>
+            <h3><a href="#">Saturday story circle</a></h3>
+            <p class="org">Sample Learning Collective</p>
+            <p class="sum">Songs, rhymes and picture books by Black authors, with a free book to take home.</p>
+            <dl class="facts">
+              <div><dt>For</dt><dd>Ages 1 to 5</dd></div>
+              <div><dt>When</dt><dd>Saturdays, 10 a.m. to noon</dd></div>
+              <div><dt>Where</dt><dd>Northeast Portland</dd></div>
+              <div><dt>Cost</dt><dd>Free</dd></div>
+            </dl>
+            <p class="status s-open" style="margin:8px 0 0">Open</p>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="row">
+          <span class="mark m-arts" aria-hidden="true"></span>
+          <div>
+            <h3><a href="#">Drum and dance for little ones</a></h3>
+            <p class="org">Sample Arts Studio</p>
+            <p class="sum">West African drumming and movement for toddlers and a caregiver.</p>
+            <dl class="facts">
+              <div><dt>For</dt><dd>Ages 2 to 4, with a caregiver</dd></div>
+              <div><dt>When</dt><dd>Wednesdays, 4 to 5 p.m.</dd></div>
+              <div><dt>Where</dt><dd>North Portland</dd></div>
+              <div><dt>Cost</dt><dd>$40 a month</dd></div>
+            </dl>
+            <p class="status s-wait" style="margin:8px 0 0">Waitlist</p>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="row">
+          <span class="mark m-stem" aria-hidden="true"></span>
+          <div>
+            <h3><a href="#">Little builders</a></h3>
+            <p class="org">Sample STEAM Lab</p>
+            <p class="sum">Blocks, ramps and simple machines in a hands-on play session.</p>
+            <dl class="facts">
+              <div><dt>For</dt><dd>Ages 3 to 5</dd></div>
+              <div><dt>When</dt><dd>Dates to be confirmed</dd></div>
+              <div><dt>Where</dt><dd>Online</dd></div>
+              <div><dt>Cost</dt><dd>Free</dd></div>
+            </dl>
+          </div>
+        </article>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="pages">
+    <h2 id="pages">Listing and event details</h2>
+    <div class="two">
+      <div class="panel">
+        <h3>Saturday story circle</h3>
+        <dl class="details">
+          <dt>Who it’s for</dt><dd>Ages 1 to 5 and their caregivers</dd>
+          <dt>When</dt><dd>Saturdays, 10 a.m. to noon</dd>
+          <dt>Where</dt><dd>4100 NE Example St., Portland, Oregon <a href="#">Open in Maps</a></dd>
+          <dt>Cost</dt><dd>Free</dd>
+          <dt>Languages</dt><dd>English, Spanish</dd>
+          <dt>Contact</dt><dd><a href="#">503-555-0142</a><br><a href="#">hello@example.org</a></dd>
+        </dl>
+        <div class="btn-row"><a class="btn btn-primary" href="#">Sign up on their site</a></div>
+        <p class="note">CBE checked this listing on Dec. 9, 2026.</p>
+      </div>
+      <div class="panel">
+        <h3>Family resource fair</h3>
+        <dl class="details">
+          <dt>Date</dt><dd>Friday, Dec. 18, 2026</dd>
+          <dt>Time</dt><dd>11 a.m. to 3 p.m.</dd>
+          <dt>Place</dt><dd>Sample Community House<br>200 SE Example Ave., Gresham, Oregon <a href="#">Open in Maps</a></dd>
+          <dt>Cost</dt><dd>Free</dd>
+          <dt>Who it’s for</dt><dd>Families with children of any age</dd>
+          <dt>Organizer</dt><dd>Sample Family Circle<br><a href="#">events@example.org</a></dd>
+        </dl>
+        <div class="btn-row"><a class="btn btn-primary" href="#">Save a spot</a><a class="btn btn-outline" href="#">Add to calendar</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="form">
+    <h2 id="form">Form fields</h2>
+    <div class="panel" style="max-width:560px">
+      <div class="field">
+        <label for="n">Your full name <span class="req">(required)</span></label>
+        <input id="n" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="e">Email <span class="req">(required)</span></label>
+        <p class="err" id="e-err">Enter an email address, like name@example.com.</p>
+        <input id="e" type="email" autocomplete="email" aria-invalid="true" aria-describedby="e-err">
+      </div>
+      <div class="field">
+        <label for="p">Password <span class="req">(required)</span></label>
+        <p class="hint" id="p-hint">At least 10 characters.</p>
+        <input id="p" type="password" autocomplete="new-password" aria-describedby="p-hint">
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" type="button">Create account</button><button class="btn btn-outline" type="button">Back</button></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="colors">
+    <h2 id="colors">Colors and the text that goes on them</h2>
+    <ul class="swatches">
+      <li style="background:var(--cbe-royalty);color:#fff"><b>Royalty</b><span>#5F3290, white text</span></li>
+      <li style="background:var(--cbe-black);color:#fff"><b>Black</b><span>#000000, white text</span></li>
+      <li style="background:var(--cbe-joy);color:#000"><b>Joy</b><span>#FDB813, black text</span></li>
+      <li style="background:var(--cbe-big-energy);color:#000"><b>Big Energy</b><span>#EE6225, black text</span></li>
+      <li style="background:var(--cbe-excellence);color:#000"><b>Excellence</b><span>#FFD700, black text</span></li>
+      <li style="background:var(--cbe-futures);color:#000"><b>Futures</b><span>#2FB14A, black text</span></li>
+      <li style="background:var(--cbe-accent);color:#000"><b>Accent</b><span>#A9C538, black text</span></li>
+    </ul>
+    <div class="btn-row"><button class="btn btn-outline" type="button" id="mode" aria-pressed="false">Show dark mode</button></div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© 2026 Center for Black Excellence</span>
+    <a href="#">Accessibility</a>
+    <a href="#">Privacy policy</a>
+    <a href="#">Contact us</a>
+  </div>
+</footer>
+
+<script>
+  const b = document.getElementById("mode");
+  b.addEventListener("click", () => {
+    const on = document.documentElement.classList.toggle("dark");
+    b.setAttribute("aria-pressed", String(on));
+    b.textContent = on ? "Show light mode" : "Show dark mode";
+  });
+</script>
+</body>
+</html>

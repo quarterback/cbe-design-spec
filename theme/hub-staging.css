@@ -1,0 +1,24 @@
+/*
+  Settings for the Hub 2.0 build on staging as of Dec. 17, 2026.
+
+  That build uses a few variable names of its own. Two of them, --muted and
+  --muted-2, hold text colors there, while shadcn uses --muted for a
+  background. Import this file after cbe-theme.css so those names keep the
+  meaning the build gives them, in CBE colors.
+
+  Once the build uses the standard shadcn names everywhere, delete this file.
+*/
+
+html:root {
+  --brand: var(--cbe-royalty);       /* was #ee6226 */
+  --orange: var(--cbe-royalty);      /* main button fill; was #cc450c. Rename when convenient. */
+  --muted: var(--cbe-text-secondary);  /* secondary text; was #5e5650 */
+  --muted-2: var(--cbe-text-tertiary); /* tertiary text, 5.3 to 1 on white; was #938a83 (3.4 to 1) */
+}
+
+html.dark {
+  --brand: var(--cbe-royalty-light);
+  --orange: var(--cbe-royalty-light);
+  --muted: var(--cbe-text-secondary);
+  --muted-2: var(--cbe-text-tertiary);
+}

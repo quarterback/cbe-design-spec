@@ -1,0 +1,203 @@
+/*
+  CBE theme for shadcn/ui and Tailwind sites.
+
+  Import this at the top of your global CSS. It sets the standard shadcn
+  variable names to CBE colors, so components pick up the brand without
+  code changes. Values come from tokens/tokens.json.
+
+  The selectors are html:root and html.dark. They outrank the plain :root
+  and .dark blocks a shadcn project already has, so the theme wins wherever
+  the import sits.
+
+  Load theme/fonts.css first so Public Sans is available.
+*/
+
+html:root {
+  /* Brand primitives. Use these names in new CSS. */
+  --cbe-black: #000000;
+  --cbe-royalty: #5f3290;
+  --cbe-joy: #fdb813;
+  --cbe-big-energy: #ee6225;
+  --cbe-excellence: #ffd700;
+  --cbe-futures: #2fb14a;
+  --cbe-accent: #a9c538;
+
+  --cbe-white: #ffffff;
+  --cbe-text-secondary: #4a4a4a;
+  --cbe-text-tertiary: #6b6b6b;
+  --cbe-page: #f4f4f4;
+  --cbe-tint: #f2edf8;
+  --cbe-royalty-deep: #3d1f5e;
+  --cbe-line: #dadada;
+  --cbe-field: #8c8c8c;
+  --cbe-success-text: #1d6b2d;
+  --cbe-warning-text: #a8400f;
+  --cbe-error: #b42318;
+
+  /* Type */
+  --cbe-font: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --cbe-t-caption: 13px;
+  --cbe-t-small: 14px;
+  --cbe-t-body: 16px;
+  --cbe-t-title: 18px;
+  --cbe-t-section: 22px;
+  --cbe-t-page: 30px;
+  --cbe-t-display: 40px;
+
+  /* Space, 4 px steps */
+  --cbe-sp-1: 4px;
+  --cbe-sp-2: 8px;
+  --cbe-sp-3: 12px;
+  --cbe-sp-4: 16px;
+  --cbe-sp-5: 24px;
+  --cbe-sp-6: 32px;
+  --cbe-sp-7: 48px;
+
+  /* Shape and size */
+  --cbe-r-control: 6px;
+  --cbe-r-surface: 10px;
+  --cbe-r-pill: 999px;
+  --cbe-target: 44px;
+  --cbe-measure: 68ch;
+
+  /* shadcn/ui names */
+  --background: var(--cbe-white);
+  --foreground: var(--cbe-black);
+  --card: var(--cbe-white);
+  --card-foreground: var(--cbe-black);
+  --popover: var(--cbe-white);
+  --popover-foreground: var(--cbe-black);
+  --primary: var(--cbe-royalty);
+  --primary-foreground: var(--cbe-white);
+  --secondary: var(--cbe-tint);
+  --secondary-foreground: var(--cbe-royalty-deep);
+  --muted: var(--cbe-page);
+  --muted-foreground: var(--cbe-text-secondary);
+  --accent: var(--cbe-tint);
+  --accent-foreground: var(--cbe-royalty-deep);
+  --destructive: var(--cbe-error);
+  --border: var(--cbe-line);
+  --input: var(--cbe-field);
+  --ring: var(--cbe-big-energy);
+  --radius: 0.625rem;
+
+  --chart-1: var(--cbe-royalty);
+  --chart-2: var(--cbe-joy);
+  --chart-3: var(--cbe-big-energy);
+  --chart-4: var(--cbe-futures);
+  --chart-5: var(--cbe-accent);
+
+  --sidebar: var(--cbe-white);
+  --sidebar-foreground: var(--cbe-black);
+  --sidebar-primary: var(--cbe-royalty);
+  --sidebar-primary-foreground: var(--cbe-white);
+  --sidebar-accent: var(--cbe-tint);
+  --sidebar-accent-foreground: var(--cbe-royalty-deep);
+  --sidebar-border: var(--cbe-line);
+  --sidebar-ring: var(--cbe-big-energy);
+}
+
+/* Dark mode. Applies when the html element has shadcn's .dark class. */
+html.dark {
+  --cbe-royalty-light: #c9b3e6;
+  --cbe-text-secondary: #c7c7c7;
+  --cbe-text-tertiary: #a8a8a8;
+  --cbe-success-text: var(--cbe-futures);
+  --cbe-warning-text: var(--cbe-big-energy);
+
+  --background: #121212;
+  --foreground: var(--cbe-white);
+  --card: #1c1a1f;
+  --card-foreground: var(--cbe-white);
+  --popover: #1c1a1f;
+  --popover-foreground: var(--cbe-white);
+  --primary: var(--cbe-royalty-light);
+  --primary-foreground: var(--cbe-black);
+  --secondary: #2a2233;
+  --secondary-foreground: var(--cbe-white);
+  --muted: #1c1a1f;
+  --muted-foreground: #c7c7c7;
+  --accent: #2a2233;
+  --accent-foreground: var(--cbe-white);
+  --destructive: #f97066;
+  --border: #3a3640;
+  --input: #8c8c8c;
+  --ring: var(--cbe-big-energy);
+
+  --sidebar: #1c1a1f;
+  --sidebar-foreground: var(--cbe-white);
+  --sidebar-primary: var(--cbe-royalty-light);
+  --sidebar-primary-foreground: var(--cbe-black);
+  --sidebar-accent: #2a2233;
+  --sidebar-accent-foreground: var(--cbe-white);
+  --sidebar-border: #3a3640;
+  --sidebar-ring: var(--cbe-big-energy);
+}
+
+/* Base type */
+html {
+  font-family: var(--cbe-font);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--cbe-font);
+  font-size: var(--cbe-t-body);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--cbe-font);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+h1 {
+  font-size: var(--cbe-t-page);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: var(--cbe-t-section);
+  font-weight: 800;
+}
+
+h3 {
+  font-size: var(--cbe-t-title);
+  font-weight: 700;
+}
+
+h4 {
+  font-size: var(--cbe-t-body);
+  font-weight: 700;
+}
+
+/* Long text stays readable. Only paragraphs get the cap, so lists, grids and
+   flex rows keep their full width. */
+p {
+  max-width: var(--cbe-measure);
+}
+
+/* Focus that shows on every background */
+:focus-visible {
+  outline: 3px solid var(--cbe-big-energy);
+  outline-offset: 2px;
+}
+
+/* Respect a request for less motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

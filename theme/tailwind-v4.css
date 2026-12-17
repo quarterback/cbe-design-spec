@@ -1,0 +1,34 @@
+/*
+  Tailwind CSS v4. Add after @import "tailwindcss" and after cbe-theme.css.
+  shadcn's own @theme inline block already maps --background, --primary and
+  the rest, so this only adds the font, the CBE type scale and brand colors
+  as utilities: bg-royalty, text-cbe-section and so on.
+*/
+
+@theme inline {
+  --font-sans: var(--cbe-font);
+  --font-heading: var(--cbe-font);
+
+  --color-royalty: var(--cbe-royalty);
+  --color-royalty-deep: var(--cbe-royalty-deep);
+  --color-joy: var(--cbe-joy);
+  --color-big-energy: var(--cbe-big-energy);
+  --color-excellence: var(--cbe-excellence);
+  --color-futures: var(--cbe-futures);
+  --color-cbe-accent: var(--cbe-accent);
+  --color-tint: var(--cbe-tint);
+  --color-page: var(--cbe-page);
+  --color-success-text: var(--cbe-success-text);
+  --color-warning-text: var(--cbe-warning-text);
+
+  --text-cbe-caption: 13px;
+  --text-cbe-small: 14px;
+  --text-cbe-body: 16px;
+  --text-cbe-title: 18px;
+  --text-cbe-section: 22px;
+  --text-cbe-page: 30px;
+  --text-cbe-display: 40px;
+
+  --radius-control: 6px;
+  --radius-surface: 10px;
+}
