@@ -6,7 +6,7 @@ CBE reviews each Hub release against this list. Run through it before every demo
 
 - [ ] Every resource page shows who it's for, when, where, cost, languages, how to sign up, a contact and the date CBE last checked it.
 - [ ] Every event page shows the date and time, a street address with a map link, cost, who it's for, the organizer's contact and an "Add to calendar" link that opens in Apple, Google and Outlook calendars.
-- [ ] Sign up buttons name where they go, such as "Sign up on Brightpath's site."
+- [ ] Each sign up button reads "Sign up," with a line next to it that names the site where the family finishes.
 - [ ] The Events page opens on what's coming up next.
 - [ ] Search and every filter return the right listings, and "Clear filters" resets them.
 - [ ] A link to any page, sent by text or posted on social media, shows a title, a description and a picture.
@@ -43,4 +43,4 @@ CBE reviews each Hub release against this list. Run through it before every demo
 ## Staging
 
 - [ ] Staging is hidden from search engines with a `Disallow: /` rule in robots.txt and a noindex header, or sits behind a password.
-- [ ] Listings on staging are CBE's real listings, not samples.
+- [ ] Staging shows CBE's real listings.

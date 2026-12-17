@@ -29,7 +29,7 @@ Use the theme's variables and Tailwind classes. Don't write brand colors as raw 
 - Give each screen one main action, in Royalty with white text.
 - For words that show success or a warning on white, use `--cbe-success-text` (`#1D6B2D`) or `--cbe-warning-text` (`#A8400F`). Futures and Big Energy are too light for text.
 - Never show status by color alone. Pair the color with a word: "Open," "Full," "Waitlist."
-- Use only the pairs in the table, the support colors in `tokens/tokens.json` and the dark mode values in `theme/cbe-theme.css`. `npm run check` tests every pair.
+- Use only the pairs in the table and the support colors in `tokens/tokens.json`. Dark mode uses the values in `theme/cbe-theme.css`. `npm run check` tests every pair.
 
 ## Type
 
@@ -42,9 +42,9 @@ Use the theme's variables and Tailwind classes. Don't write brand colors as raw 
 
 ## Layout and components
 
-Don't build these. Each one is a common default that makes a site look generic, and each has a replacement.
+Each pattern in the first column is a common default that makes a site look generic. The second column says what to build in its place.
 
-| Don't | Do instead |
+| Avoid | Build this instead |
 | --- | --- |
 | A small label or pill above a heading | Let the heading say it. Put context in the sentence under the heading. |
 | A row of big numbers with small labels | Leave it out. Show a count only when it comes from live data and someone acts on it. |
@@ -71,7 +71,7 @@ A resource page shows, in this order:
 3. Where: street address with a map link, or "Online"
 4. Cost
 5. Languages it's offered in
-6. How to sign up: a button named for the action, such as "Sign up on Brightpath's site"
+6. How to sign up: a "Sign up" button, with a line next to it that names the site where the family finishes, such as "You'll finish signing up on Brightpath's website."
 7. Contact: phone and email
 8. When CBE last checked the listing, as a date
 
@@ -86,12 +86,13 @@ Every page has:
 
 ## Writing
 
-- Plain language, following the 18F Content Guide and AP style. Short sentences, common words, active voice.
+- Write in plain language, following the 18F Content Guide and AP style. Use short sentences, common words and active voice.
 - Address the reader as "you." CBE is "we."
 - Dates and times in AP style: Jan. 1, 2027; 6 p.m.; 10 a.m. to noon. Spell out state names in text: Portland, Oregon.
 - Buttons are one to three words, start with a verb, name the action and have no period: "Create account," "Add to calendar."
 - Link text names where the link goes. Never "click here." No arrow characters on links or buttons.
 - Use contractions. Don't write "please."
+- Use "sign in," "sign out" and "sign up" for accounts.
 - Error messages say what happened and what to do next, without blame: "Enter your email address."
 - Write only what is true today. List a language only when the whole site works in it. Show counts that come from the data, never typed in. Say a person checked something only with the date they did.
 - The accessibility statement lists only what has been tested, with the date of the test.

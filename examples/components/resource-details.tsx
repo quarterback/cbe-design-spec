@@ -10,7 +10,8 @@ export type Resource = {
   online?: boolean;
   cost: string;
   languages: string[];
-  signUp: { href: string; label: string }; // label names the action: "Sign up on Brightpath's site"
+  organization: string; // shown in the line under the Sign up button
+  signUpHref: string; // the organization's own sign up page
   phone?: string;
   email?: string;
   checkedOn: string; // ISO date the Resource Navigator last checked the listing
@@ -69,11 +70,14 @@ export function ResourceDetails({ r }: { r: Resource }) {
         ) : null}
       </dl>
       <a
-        href={r.signUp.href}
+        href={r.signUpHref}
         className="mt-5 inline-flex min-h-11 items-center rounded-control bg-primary px-5 font-semibold text-primary-foreground"
       >
-        {r.signUp.label}
+        Sign up
       </a>
+      <p className="mt-2 text-cbe-small text-muted-foreground">
+        You’ll finish signing up on {r.organization}’s website.
+      </p>
       <p className="mt-4 text-cbe-small text-muted-foreground">
         CBE checked this listing on {formatApDate(r.checkedOn)}.
       </p>

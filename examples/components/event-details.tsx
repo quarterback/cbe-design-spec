@@ -14,7 +14,7 @@ export type HubEvent = {
   cost: string;
   forWhom: string;
   organizer: { name: string; email?: string; phone?: string };
-  signUp?: { href: string; label: string };
+  signUp?: { href: string; label: string }; // label is one to three words that name the action, such as "Save a spot"
   url: string; // the event's page on the Hub
 };
 

@@ -1,6 +1,6 @@
 # CBE design spec
 
-The Center for Black Excellence (CBE) brand in a form developers can drop into a website. It covers the colors, the typeface, the rules for layout, writing and accessibility, and the checklist CBE uses to sign off on a release.
+This repo packages the Center for Black Excellence (CBE) brand so developers can apply it to a website. It includes the colors, the typeface, rules for layout, writing and accessibility, and the checklist CBE uses to sign off on a release.
 
 It's built for sites that use shadcn/ui and Tailwind CSS, like the CBE Hub. Any site that uses CSS variables can use it too.
 
@@ -38,7 +38,7 @@ It's built for sites that use shadcn/ui and Tailwind CSS, like the CBE Hub. Any 
 5. Copy `AGENTS.md` to the root of your project, or add its contents to the `AGENTS.md` you already have. For Claude Code, also copy `CLAUDE.md`. For Cursor, copy `.cursor/rules/cbe-brand.mdc`. For tools that use skills, copy `skills/cbe-brand`.
 6. Open your site and check it against `docs/checklist.md`.
 
-Because the theme sets the variable names your components already use, most of the site changes with steps 1 to 4 and no component edits. The rules file does the rest: your AI tools read it on every task, so new work follows the brand from the start.
+The theme sets the variable names your components already use, so steps 1 to 4 change most of the site without component edits. AI coding tools read the rules file on every task, so new work follows the brand from the start.
 
 ## Colors
 
